@@ -1,8 +1,8 @@
 use std::env;
 use std::error::Error;
 
-mod util;
 mod days;
+mod util;
 
 fn main() {
     if let Err(err) = real_main() {
@@ -28,8 +28,8 @@ fn real_main() -> Result<(), Box<dyn Error>> {
 
     let input = util::read_input(day)?;
 
-    let answer = days::run(day, part, &input)
-        .map_err(|msg| format!("day {day} part {part}: {msg}"))?;
+    let answer =
+        days::run(day, part, &input).map_err(|msg| format!("day {day} part {part}: {msg}"))?;
 
     println!("{answer}");
     Ok(())
